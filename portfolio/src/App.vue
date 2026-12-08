@@ -122,12 +122,22 @@ const experience = [
               :words="['hardened', 'monitored', 'contained', 'auditable', 'boring']"
             />
           </p>
+
+          <div class="member-embeds" v-reveal="{ delay: 320 }">
+            <p class="member-label">PWNSEC</p>
+            <div class="member-embed-row">
+              <a href="https://pwnsec.team/members/tantaloss/">
+                <img src="https://pwnsec.team/og/members/tantaloss.png" alt="Tantaloss, a proud member of PwnSec" width="600" height="315" style="max-width:100%;height:auto" loading="lazy">
+              </a>
+              <div class="member-embed-placeholder" aria-hidden="true"></div>
+            </div>
+          </div>
         </div>
 
-        <p class="scroll-hint" v-reveal="{ delay: 700 }">↓ scroll</p>
       </header>
-      <section class="section sheet">
+      <section class="section sheet certifications-section">
         <SectionHead sheet="01" label="Certifications" />
+        <p class="col-label">Certificate</p>
         <div class="certs">
           <CertCard
             v-for="(c, i) in certs"
@@ -165,10 +175,9 @@ const experience = [
 /* ---------- hero ---------- */
 .hero {
   position: relative;
-  min-height: 100svh;
   display: grid;
-  align-content: center;
-  padding-block: 12vh 8vh;
+  align-content: start;
+  padding-block: 8vh 0;
 }
 
 .hero-field {
@@ -201,15 +210,45 @@ const experience = [
   line-height: 1.2;
 }
 
-.scroll-hint {
-  position: absolute;
-  bottom: 3vh;
-  left: calc(var(--rail) + var(--gutter));
+.member-embeds {
+  margin-top: clamp(1.5rem, 3vh, 2rem);
+}
+
+.member-label {
+  margin-bottom: 0.65rem;
   font-size: var(--step--1);
+  font-weight: 600;
   letter-spacing: 0.22em;
-  text-transform: uppercase;
   color: var(--faint);
-  z-index: 1;
+}
+
+.member-embed-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.75rem, 2vw, 1.25rem);
+}
+
+.member-embed-row a {
+  display: block;
+}
+
+.member-embed-row img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.member-embed-placeholder {
+  aspect-ratio: 600 / 315;
+  border: 1px solid var(--rule-strong);
+}
+
+.certifications-section {
+  padding-top: 0rem;
+}
+
+.certifications-section :deep(.head) {
+  margin-bottom: 1rem;
 }
 
 /* ---------- certifications ---------- */
