@@ -243,14 +243,6 @@ const experience = [
   border: 1px solid var(--rule-strong);
 }
 
-.certifications-section {
-  padding-top: 0rem;
-}
-
-.certifications-section :deep(.head) {
-  margin-bottom: 1rem;
-}
-
 /* ---------- certifications ---------- */
 .certs {
   display: grid;
